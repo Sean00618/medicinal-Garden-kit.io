@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Medicinal Garden Kit | Build Your Own Healing Garden</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text-main: #111827;
+      --text-soft: #4b5563;
+      --accent: #16a34a;
+      --accent-dark: #15803d;
+      --accent-light: #bbf7d0;
+      --border: #e5e7eb;
+      --muted: #f3f4f6;
+      --radius: 12px;
+      --radius-lg: 18px;
+      --shadow-soft: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --transition-fast: 0.18s ease-out;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: #ffffff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .nav {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ecfdf5;
+      font-weight: 800;
+      font-size: 16px;
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.45);
+    }
+
+    .brand-text h1 {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-text p {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .nav-right {
+      font-size: 11px;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 24px 16px;
+    }
+
+    .hero {
+      text-align: left;
+      padding-top: 28px;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .hero-title {
+      font-size: 28px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-title span {
+      color: var(--accent-dark);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-soft);
+      max-width: 620px;
+      margin-bottom: 16px;
+    }
+
+    .hero-subtitle strong {
+      color: #111827;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-dark);
+      background: var(--accent);
+      color: #ecfdf5;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.45);
+      transition: background var(--transition-fast), transform var(--transition-fast),
+        box-shadow var(--transition-fast), color var(--transition-fast);
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #22c55e;
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(22, 163, 74, 0.6);
+      color: #052e16;
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(22, 163, 74, 0.4);
+    }
+
+    .btn-icon {
+      font-size: 13px;
+    }
+
+    .hero-note {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .hero-note span {
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    .section-header {
+      max-width: 640px;
+      margin-bottom: 16px;
+    }
+
+    .section-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-soft);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: #ffffff;
+      padding: 14px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .card-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .card-title {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .card-text {
+      font-size: 13px;
+      color: var(--text-soft);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--muted);
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .section-alt {
+      background: #f9fafb;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+      align-items: flex-start;
+    }
+
+    @media (max-width: 800px) {
+      .two-col {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .highlight-box {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--accent-light);
+      background: #ecfdf5;
+      padding: 14px 12px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .highlight-title {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    .highlight-text {
+      font-size: 13px;
+      color: #065f46;
+      margin-bottom: 8px;
+    }
+
+    .highlight-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      font-size: 13px;
+      color: #064e3b;
+    }
+
+    .highlight-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .highlight-bullet {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-dark);
+      margin-top: 5px;
+    }
+
+    .cta-center {
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .cta-center p {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-bottom: 10px;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding: 16px 16px 22px;
+      margin-top: 10px;
+      background: #ffffff;
+    }
+
+    .footer-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-brand span {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    .disclaimer {
+      font-size: 10px;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+
+    .footer-cta {
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .footer-cta p {
+      font-size: 12px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <div class="nav">
+        <div class="nav-left">
+          <div class="brand-mark">MG</div>
+          <div class="brand-text">
+            <h1>Medicinal Garden Kit</h1>
+            <p>Grow your own home healing garden</p>
+          </div>
+        </div>
+        <div class="nav-right">
+          Health • Abundance • Self‑Reliance
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="section hero">
+        <div class="hero-kicker">Home healing garden system</div>
+        <h2 class="hero-title">
+          Build a <span>living source of natural wellness</span> right outside your door.
+        </h2>
+        <p class="hero-subtitle">
+          The Medicinal Garden Kit gives you everything you need to create a
+          <strong>long‑lasting, abundant, and purposeful garden</strong> designed to support
+          everyday health, resilience, and balance — without relying solely on store shelves.
+        </p>
+        <div class="hero-cta-row">
+          <!-- TOP CTA BUTTON -->
+          <a
+            href="https://medicinalseedkit.com/kit/#aff=Tyram51"
+            class="btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Start Your Medicinal Garden</span>
+            <span class="btn-icon">➜</span>
+          </a>
+          <div class="hero-note">
+            Grow once. Harvest for seasons. <span>Turn your space into a healing garden.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- WHY A MEDICINAL GARDEN -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-kicker">Why a medicinal garden?</div>
+          <h3 class="section-title">A garden that supports your health — season after season.</h3>
+          <p class="section-subtitle">
+            A medicinal garden is more than a hobby. It’s a decision to bring
+            <strong>natural wellness, resilience, and self‑reliance</strong> into your daily life.
+            Instead of only reacting when something goes wrong, you build a foundation that supports
+            your body proactively.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-label">Natural wellness</div>
+            <div class="card-title">Support your body the way nature intended.</div>
+            <p class="card-text">
+              A medicinal garden gives you access to plants traditionally used to support calm,
+              balance, digestion, breathing, skin health, and overall vitality — all grown by you,
+              in your own space, with your own standards.
+            </p>
+            <div class="pill-row">
+              <div class="pill">Daily wellness support</div>
+              <div class="pill">Gentle, natural options</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Abundance</div>
+            <div class="card-title">Grow once. Harvest again and again.</div>
+            <p class="card-text">
+              Once your garden is established, it can continue producing season after season,
+              giving you a renewable, abundant source of natural support that doesn’t depend on
+              store hours or supply chains.
+            </p>
+            <div class="pill-row">
+              <div class="pill">Long‑term value</div>
+              <div class="pill">Sustainable lifestyle</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Self‑reliance</div>
+            <div class="card-title">Take ownership of your wellness journey.</div>
+            <p class="card-text">
+              Growing a medicinal garden is a powerful act of self‑reliance. You learn, you grow,
+              and you build a skill that can benefit you, your family, and even your community for
+              years to come.
+            </p>
+            <div class="pill-row">
+              <div class="pill">Confidence</div>
+              <div class="pill">Preparedness</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- EXPERT KNOWLEDGE + MID CTA -->
+      <section class="section section-alt">
+        <div class="two-col">
+          <div>
+            <div class="section-header">
+              <div class="section-kicker">Expert‑level guidance</div>
+              <h3 class="section-title">You don’t need to be an expert to grow a powerful garden.</h3>
+              <p class="section-subtitle">
+                The Medicinal Garden Kit is designed so that everyday people — not just master
+                gardeners — can create a thriving, purposeful garden. You get clear, practical
+                guidance that helps you plant, care for, and maintain your garden with confidence.
+              </p>
+            </div>
+
+            <div class="grid-3">
+              <div class="card">
+                <div class="card-label">Clarity</div>
+                <div class="card-title">Step‑by‑step growing instructions.</div>
+                <p class="card-text">
+                  You’re guided through the process so you always know what to do next — from
+                  preparing your space to nurturing your plants as they grow.
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="card-label">Confidence</div>
+                <div class="card-title">Know how to care for your garden.</div>
+                <p class="card-text">
+                  Instead of guessing, you follow a structure that helps your garden stay healthy,
+                  productive, and aligned with your wellness goals.
+                </p>
+              </div>
+
+              <div class="card">
+                <div class="card-label">Longevity</div>
+                <div class="card-title">Build something that lasts.</div>
+                <p class="card-text">
+                  This isn’t a one‑week project. It’s a long‑term asset — a living system that can
+                  continue to support you over time.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="highlight-box">
+              <div class="highlight-title">Imagine your own healing garden.</div>
+              <p class="highlight-text">
+                Step outside and see a garden that exists for one purpose: to support your health.
+                Not just to look pretty — but to serve as a living, growing wellness resource that
+                you can turn to again and again.
+              </p>
+              <ul class="highlight-list">
+                <li>
+                  <div class="highlight-bullet"></div>
+                  <div>
+                    A dedicated space that reminds you to slow down, breathe, and reconnect with
+                    what matters.
+                  </div>
+                </li>
+                <li>
+                  <div class="highlight-bullet"></div>
+                  <div>
+                    A natural extension of your wellness routine — something you can see, touch, and
+                    care for.
+                  </div>
+                </li>
+                <li>
+                  <div class="highlight-bullet"></div>
+                  <div>
+                    A legacy of knowledge and self‑reliance that you can share with others.
+                  </div>
+                </li>
+              </ul>
+            </div>
+
+            <div class="cta-center">
+              <p>
+                If you’ve ever wanted a more natural, grounded way to support your health, this is
+                your moment to plant the first seed — literally.
+              </p>
+              <!-- MIDDLE CTA BUTTON -->
+              <a
+                href="https://medicinalseedkit.com/kit/#aff=Tyram51"
+                class="btn-primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Get the Medicinal Garden Kit</span>
+                <span class="btn-icon">✶</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LIFESTYLE & LEGACY -->
+      <section class="section">
+        <div class="section-header">
+          <div class="section-kicker">Lifestyle & legacy</div>
+          <h3 class="section-title">This is more than a garden. It’s a way of living.</h3>
+          <p class="section-subtitle">
+            A medicinal garden changes the way you think about health. Instead of seeing wellness as
+            something you only chase when things go wrong, you begin to see it as something you
+            cultivate — slowly, intentionally, and consistently.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-label">Daily rhythm</div>
+            <div class="card-title">A healthier routine, built into your day.</div>
+            <p class="card-text">
+              Tending to your garden becomes a grounding ritual — a few minutes outside, a moment
+              of calm, a reminder that your health is worth investing in.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Connection</div>
+            <div class="card-title">Reconnect with nature and yourself.</div>
+            <p class="card-text">
+              In a world of screens and speed, your garden becomes a quiet, living space where you
+              can breathe, reflect, and reconnect with something real.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="card-label">Legacy</div>
+            <div class="card-title">Pass on knowledge that matters.</div>
+            <p class="card-text">
+              The skills you gain and the garden you build can be shared with children, friends,
+              and community — a legacy of wellness and self‑reliance.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="section section-alt">
+        <div class="footer-cta">
+          <p>
+            Your health deserves more than quick fixes and last‑minute reactions. You can build
+            something living, lasting, and aligned with the way you want to feel — starting right
+            where you are.
+          </p>
+          <!-- BOTTOM CTA BUTTON -->
+          <a
+            href="https://medicinalseedkit.com/kit/#aff=Tyram51"
+            class="btn-primary"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Start Your Home Healing Garden Today</span>
+            <span class="btn-icon">➝</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="brand-mark" style="width: 24px; height: 24px; font-size: 13px;">MG</div>
+            <span>Medicinal Garden Kit</span>
+          </div>
+          <div>
+            Built for those who want a more natural, intentional approach to everyday wellness.
+          </div>
+        </div>
+        <div class="disclaimer">
+          <strong>Disclaimer:</strong> This website shares general information about natural
+          wellness and gardening for educational purposes only. It is not medical advice and is not
+          a substitute for professional diagnosis, treatment, or care. Always consult a qualified
+          healthcare provider with questions about your health, conditions, or before making changes
+          to your wellness routine.
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
